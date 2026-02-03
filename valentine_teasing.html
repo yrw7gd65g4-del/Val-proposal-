@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 420px;
+      width: 92%;
+      position: relative;
+    }
+    h1 { color: #ff4d88; }
+    .message {
+      margin: 14px 0 20px;
+      font-weight: 700;
+      color: #222;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    }
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+    .no {
+      background: #f0f0f0;
+      color: #333;
+      position: absolute;
+      left: 55%;
+      top: 63%;
+    }
+    .celebrate {
+      display: none;
+      margin-top: 18px;
+      font-size: 1.2rem;
+      color: #ff4d88;
+      font-weight: 800;
+    }
+    .tease {
+      margin-top: 12px;
+      font-size: .9rem;
+      color: #ff4d88;
+      font-weight: 700;
+      min-height: 20px;
+    }
+    .music {
+      margin-top: 14px;
+      font-size: .9rem;
+    }
+    a { color: #1db954; text-decoration: none; font-weight: 700; }
+    .footer {
+      margin-top: 10px;
+      font-size: .85rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hey Tunmininu Monisola Olufemi 💖</h1>
+    <p class="message">YOU DON’T HAVE A CHOICE PRINCESS — BE MY VAL! 😌💘</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES 💞</button>
+      <button class="no" id="noBtn">NO 🙈</button>
+    </div>
+
+    <div id="tease" class="tease"></div>
+
+    <div id="celebrate" class="celebrate">
+      YAYYY!! 💃🏽🕺🏽 You just made Mena the happiest human alive 🥰  
+      <br/>Happy Valentine’s Day, Princess 💝
+    </div>
+
+    <div class="music">
+      🎶 Set the mood:
+      <a href="https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v" target="_blank">
+        Perfect — Ed Sheeran
+      </a>
+    </div>
+
+    <div class="footer">— from Mena 💌</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const teaseText = document.getElementById('tease');
+
+    const teases = [
+      "Eii princess, why are you running? 😏",
+      "Don’t even try it 😌",
+      "We both know it’s YES 💘",
+      "Stop playing hard to get 😂",
+      "Mena already won 🥰",
+      "Just press YES and be happy 💞"
+    ];
+
+    let teaseIndex = 0;
+
+    noBtn.addEventListener('mouseover', moveNo);
+    noBtn.addEventListener('click', moveNo);
+
+    function moveNo() {
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      teaseText.textContent = teases[teaseIndex % teases.length];
+      teaseIndex++;
+    }
+
+    function sayYes() {
+      document.getElementById('celebrate').style.display = 'block';
+      teaseText.textContent = "Smart choice 😌💖";
+      confetti();
+    }
+
+    function confetti() {
+      const end = Date.now() + 1500;
+      (function frame() {
+        const conf = document.createElement('div');
+        conf.style.position='fixed';
+        conf.style.left=Math.random()*100+'%';
+        conf.style.top='-10px';
+        conf.style.width='8px';
+        conf.style.height='8px';
+        conf.style.background='#ff4d88';
+        conf.style.opacity=.8;
+        conf.style.borderRadius='50%';
+        document.body.appendChild(conf);
+        conf.animate([{transform:'translateY(0)'},{transform:'translateY(110vh)'}],{duration:1200})
+          .onfinish=()=>conf.remove();
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+  </script>
+</body>
+</html>
